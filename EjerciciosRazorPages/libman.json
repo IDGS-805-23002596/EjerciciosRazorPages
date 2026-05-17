@@ -1,0 +1,14 @@
+{
+  "version": "3.0",
+  "defaultProvider": "unpkg",
+  "libraries": [
+    {
+      "library": "material-components-web@latest",
+      "destination": "wwwroot/lib/material-components-web/",
+      "files": [
+        "dist/material-components-web.min.css",
+        "dist/material-components-web.min.js"
+      ]
+    }
+  ]
+}

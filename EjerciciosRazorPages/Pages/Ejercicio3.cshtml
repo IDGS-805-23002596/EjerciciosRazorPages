@@ -1,0 +1,86 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.Ejercicio3Model
+@{
+}
+
+<h1 class="fs-3">Instrucciones</h1>
+<p>
+    Diseñar una aplicación en ASP .Net que permita evaluar la expresión (𝑎𝑥 +𝑏𝑦)𝑛.
+    <br />
+    La aplicación debe permitir capturar los valores de a, b, x, y, n.
+</p>
+<br />
+<fieldset class="border border-2 rounded-3 p-3 position-relative shadow-sm">
+    <legend class="float-none w-auto px-2 position-absolute top-0 start-0 translate-middle-y bg-white ms-3 fs-6 fw-semibold">
+        Calcular (ax + by)^n
+    </legend>
+    <form method="post">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <label class="" for="autoSizingInputGroup">Valor de </label>
+                    <div class="input-group">
+                        <div class="input-group-text">
+                            A
+                        </div>
+                        <input type="number" class="form-control" step="any" id="" min="0" asp-for="variableA">
+                    </div>
+                </div>               
+                <div class="col">
+                    <label class="" for="autoSizingInputGroup">Valor de </label>
+                    <div class="input-group">
+                        <div class="input-group-text">
+                            B
+                        </div>
+                        <input type="number" class="form-control" step="any" id="" min="0" asp-for="variableB">
+                    </div>
+                </div>               
+                <div class="col">
+                    <label class="" for="autoSizingInputGroup">Valor de </label>
+                    <div class="input-group">
+                        <div class="input-group-text">
+                            X
+                        </div>
+                        <input type="number" class="form-control" step="any" id="" min="0" asp-for="variableX">
+                    </div>
+                </div>               
+                <div class="col">
+                    <label class="" for="autoSizingInputGroup">Valor de </label>
+                    <div class="input-group">
+                        <div class="input-group-text">
+                            Y
+                        </div>
+                        <input type="number" class="form-control" step="any" id="" min="0" asp-for="variableY">
+                    </div>
+                </div>               
+                <div class="col">
+                    <label class="" for="autoSizingInputGroup">Valor de </label>
+                    <div class="input-group">
+                        <div class="input-group-text">
+                            N
+                        </div>
+                        <input type="number" class="form-control" id="" min="0" asp-for="variableN">
+                    </div>
+                </div>               
+            </div>
+            <br />
+            <div class="row">
+                <div class="col">
+                    <button type="submit" class="btn btn-primary">Calcular</button>
+                </div>
+                <div class="col-md-auto">
+
+                </div>
+            </div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        </div>
+    </form>
+
+    @if(Model.result != 0){
+        <div>
+            <p>El resultado es: @Model.result</p>
+        </div>
+    }
+
+
+</fieldset>

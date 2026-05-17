@@ -1,0 +1,96 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.Ejercicio1Model
+@{
+}
+
+<h1 class="fs-3">Instrucciones</h1>
+<p>
+    Diseñar una aplicación en ASP .Net que calcule el Índice de Masa Corporal (IMC)
+    de una persona utilizando la siguiente fórmula.
+    IMC = peso / altura^2
+    <br />
+    Así mismo informe en que clasificación se encuentra la persona con respecto a su peso.
+    <ul>
+        <li><strong>Peso Bajo: </strong>Si el IMC es menor a 18</li>
+        <li><strong>Peso Normal: </strong>Si el IMC está entre 18 y menor a 25</li>
+        <li><strong>Sobre peso: </strong>Si el IMC está entre 25 y menor a 27</li>
+        <li><strong>Obesidad grado I: </strong>Si el IMC está entre 27 y menor a 30</li>
+        <li><strong>Obesidad grado II: </strong>Si el IMC está entre 30 y menor a 40</li>
+        <li><strong>Obesidad grado III: </strong>Si el IMC es mayor o igual a 40</li>
+    </ul>
+</p>
+<br />
+<fieldset class="border rounded-3 p-3 position-relative mt-10">
+    <legend class="float-none w-auto px-2 position-absolute top-0 start-0 translate-middle-y bg-white ms-3 fs-6 fw-semibold">
+        Calcular IMC
+    </legend>
+    <form method="post">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <label class="" for="autoSizingInputGroup">Peso (kgs)</label>
+                    <div class="input-group">
+                        <div class="input-group-text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-up-square-fill" viewBox="0 0 16 16">
+                                <path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm4 9h8a.5.5 0 0 0 .374-.832l-4-4.5a.5.5 0 0 0-.748 0l-4 4.5A.5.5 0 0 0 4 11" />
+                            </svg>
+                        </div>
+                        <input type="number" class="form-control" id="peso" placeholder="Peso" step="0.01" asp-for="peso">
+                    </div>
+                </div>
+                <div class="col">
+                    <label class="" for="autoSizingInputGroup">Altura (cms)</label>
+                    <div class="input-group">
+                        <div class="input-group-text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-down-square-fill" viewBox="0 0 16 16">
+                                <path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm4 4a.5.5 0 0 0-.374.832l4 4.5a.5.5 0 0 0 .748 0l4-4.5A.5.5 0 0 0 12 6z" />
+                            </svg>
+                        </div>
+                        <input type="number" class="form-control" id="altura" placeholder="Altura" step="0.01"  asp-for="altura">
+                    </div>
+                </div>
+                <div class="col">
+                    <label class="" for="autoSizingInputGroup"></label>
+                    <div class="input-group">
+                        <button type="submit" class="btn btn-primary">Calcular</button>
+                    </div>
+                </div>
+            </div>
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        </div>
+    </form>
+    <br />
+    <div class="p-3">
+        @if (Model.imc != 0)
+        {
+            <h1 class="fs-5">Clasificación</h1>
+            switch (Model.imc)
+            {
+                case < 18:
+                    <p>IMC = @Model.imc Peso Bajo </p>
+                    break;
+                case >= 18.5M and < 25M:
+                    <p>IMC = @Model.imc Peso Normal </p>
+                    break;
+                case >= 25m and < 30m:
+                    <p>IMC = @Model.imc Sobre peso </p>
+                    break;
+                case >= 30m and < 35m:
+                    <p>IMC = @Model.imc Obesidad grado I </p>
+                    break;
+                case >= 35m and < 40m:
+                    <p>IMC = @Model.imc Obesidad grado II </p>
+                    break;
+                case >= 40m:
+                    <p>IMC = @Model.imc Obesidad grado III </p>
+                    break;
+            }
+        }
+        else
+        {
+            <p> Esperando valores...</p>
+        }
+    </div>
+
+</fieldset>
+

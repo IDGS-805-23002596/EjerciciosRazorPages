@@ -1,0 +1,120 @@
+﻿@page
+@model EjerciciosRazorPages.Pages.Ejercicio4Model
+@{
+    Random random = new Random();
+    int[] arreglo = new int[20];
+    double suma = default;
+    double media = default;
+    string moda = "";
+    double mediana = default;
+
+    for (byte i = 0; i < arreglo.Length; i++)
+    {
+        arreglo[i] = random.Next(0, 101);
+    }
+
+    foreach (byte a in arreglo)
+    {
+        suma += a;
+    }
+
+    media = suma / arreglo.Length;
+
+    int[] ordenado = (int[])arreglo.Clone();
+    Array.Sort(ordenado);
+    
+    mediana = (ordenado[9] + ordenado[10]) / 2.0;
+
+    var frecuencias = new Dictionary<int, int>();
+    foreach (int num in arreglo)
+    {
+        if (frecuencias.ContainsKey(num))
+            frecuencias[num]++;
+        else
+            frecuencias[num] = 1;
+    }
+
+    int maxRepeticiones = frecuencias.Values.Max();
+    var listaModas = frecuencias.Where(f => f.Value == maxRepeticiones && f.Value > 1)
+                                .Select(f => f.Key)
+                                .ToList();
+
+    moda = listaModas.Count > 0 ? string.Join(", ", listaModas) : "No hay repeticiones";
+}
+
+<h1 class="fs-3">Instrucciones</h1>
+<article>
+    Diseñar una aplicación en ASP .Net que genere un arreglo con 20 números enteros
+    aleatorios entre 0 y 100, muestre los números en pantalla, calcule y muestre lo
+    siguiente:
+    <ul>
+        <li>La suma de los números del arreglo. </li>
+        <li>La media aritmética (promedio).</li>
+        <li>La moda (El o los números que más se repiten).</li>
+        <li>La mediana el número medio.</li>
+    </ul>
+    <div class="row">
+        <div class="row">
+            <div class="col">
+                <strong>Arreglo Aleatorio</strong>
+                <br />
+                5 78 23 16 7 0 34 56 21 49 42 34 22 12 2 31 1 82 65 23
+                <dl>
+                    <dt>Suma: 551</dt>
+                    <dt>Promedio: 27.55 </dt>
+                </dl>
+            </div>
+            <div class="col">
+                <strong>Arreglo Ordenado</strong>
+                <br />
+                0 1 2 5 5 7 7 12 16 19 21 23 31 34 42 49 56 61 78 82
+                <dl>
+                    <dt>Moda 5 y 7</dt>
+                    <dt>Mediana (19 + 21)/2 = 20</dt>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+</article>
+<br />
+<fieldset class="border border-2 rounded-3 p-3 position-relative shadow-sm">
+    <legend class="float-none w-auto px-2 position-absolute top-0 start-0 translate-middle-y bg-white ms-3 fs-6 fw-semibold">
+        Arreglo
+    </legend>
+    <div class="container">
+        <div class="row">
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <strong>Arreglo Aleatorio:</strong>
+                    <br />
+                    <p class="text-muted">@string.Join(" ", arreglo)</p>
+                    <dl>
+                        <dt>Suma: @suma</dt>
+                        <dt>Promedio: @media.ToString("F2")</dt>
+                    </dl>
+                </div>
+                <div class="col-md-6">
+                    <strong>Arreglo Ordenado:</strong>
+                    <br />
+                    <p class="text-muted">@string.Join(" ", ordenado)</p>
+                    <dl>
+                        <dt>Moda: @moda</dt>
+                        <dt>Mediana: @mediana</dt>
+                    </dl>
+                </div>
+            </div>
+            <div class="col">
+                <label class="" for="autoSizingInputGroup"></label>
+                <div class="input-group">
+                    <a href="Ejercicio4" class="mdc-button mdc-button--raised">
+                        <span class="mdc-button__ripple"></span>
+                        <span class="mdc-button__focus-ring"></span>
+                        <span class="mdc-button__label">Generar</span>
+                    </a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</fieldset>
